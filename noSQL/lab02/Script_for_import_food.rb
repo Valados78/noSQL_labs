@@ -24,16 +24,16 @@ def jbytes(str)
 end
 
 # Парсинг XML
-filename = '/scripts/food_display_table.xml'
+file = '/food_display_table.xml'
 factory = XMLInputFactory.newInstance
-reader = factory.createXMLStreamReader(FileInputStream.new(filename))
+reader = factory.createXMLStreamReader(FileInputStream.new(file))
 
 current_food = {}
 buffer = nil
 table = @hbase.getTable(table_name)
 count = 0
 
-puts "Starting import from #{filename}..."
+puts "Starting import from #{file}..."
 
 while reader.hasNext
   type = reader.next
@@ -78,3 +78,4 @@ puts "Querying for Apple (Code 12345)..."
 get 'foods', '12345'
 
 exit
+
